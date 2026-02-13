@@ -1,0 +1,65 @@
+﻿@model List<HastaneOtomasyonu.Entities.Concrete.Doktor>
+
+<div class="card card-custom p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold text-dark m-0"><i class="fa-solid fa-user-doctor text-primary"></i> Doktor Listesi</h3>
+            <p class="text-muted m-0 small">Hastanemizdeki aktif hekimlerin listesi</p>
+        </div>
+        <a href="/Doktor/Add" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm fs-6 border-0"
+           style="background: linear-gradient(to right, #2193b0, #6dd5ed);">
+            <i class="fa-solid fa-plus"></i> Yeni Doktor Ekle
+        </a>
+    </div>
+
+    <div class="table-responsive rounded-3 overflow-hidden shadow-sm p-2">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="text-white" style="background: linear-gradient(to right, #2193b0, #6dd5ed);">
+                <tr>
+                    <th class="py-3 ps-4">ID</th>
+                    <th class="py-3">Ad Soyad</th>
+                    <th class="py-3">Branş</th>
+                    <th class="py-3">Poliklinik</th>
+                    <th class="py-3 text-center">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-muted ps-4">#@item.DoktorId</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2 text-primary d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
+                                    <i class="fa-solid fa-user-md"></i>
+                                </div>
+                                <span class="fw-bold text-dark">@item.Ad @item.Soyad</span>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-light text-dark border px-3 py-2 rounded-pill">@item.Brans</span></td>
+                        <td>
+                            @if (item.Poliklinik != null)
+                            {
+                                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill border border-primary border-opacity-25">
+                                    <i class="fa-solid fa-hospital me-1"></i> @item.Poliklinik.PoliklinikAdi
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">-</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            <a href="/Doktor/Edit/@item.DoktorId" class="btn btn-outline-primary btn-sm mx-1 rounded-circle" style="width:35px; height:35px;" title="Düzenle">
+                                <i class="fa-solid fa-pen pt-1"></i>
+                            </a>
+                            <a href="/Doktor/Delete/@item.DoktorId" class="btn btn-outline-danger btn-sm mx-1 rounded-circle btn-sil-alert" style="width:35px; height:35px;" title="Sil">
+                                <i class="fa-solid fa-trash pt-1"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

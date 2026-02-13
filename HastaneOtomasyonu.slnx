@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="HastaneOtomasyonu.Business/HastaneOtomasyonu.Business.csproj" />
+  <Project Path="HastaneOtomasyonu.Core/HastaneOtomasyonu.Core.csproj" />
+  <Project Path="HastaneOtomasyonu.DataAccess/HastaneOtomasyonu.DataAccess.csproj" />
+  <Project Path="HastaneOtomasyonu.Entities/HastaneOtomasyonu.Entities.csproj" />
+  <Project Path="HastaneOtomasyonu.WebUI/HastaneOtomasyonu.WebUI.csproj" />
+</Solution>

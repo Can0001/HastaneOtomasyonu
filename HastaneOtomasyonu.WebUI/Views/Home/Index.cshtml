@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-dark mb-0">
+                    <i class="fa-solid fa-chart-pie text-primary me-2"></i> Poliklinik Doktor Dağılımı
+                </h5>
+                <span class="badge bg-light text-muted border">Canlı Veri</span>
+            </div>
+            <canvas id="poliklinikChart" height="120"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-dark-custom text-white" style="background: linear-gradient(135deg, #141E30, #243B55);">
+            <h5 class="fw-bold mb-3">Hızlı İstatistikler</h5>
+            <p class="text-white-50 small mb-4">Sistemdeki anlık yoğunluk durumu.</p>
+
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-white bg-opacity-10 rounded p-2 me-3"><i class="fa-solid fa-user-doctor fa-lg"></i></div>
+                <div>
+                    <h6 class="mb-0 fw-bold">En Çok Doktor</h6>
+                    <small class="text-white-50">Dahiliye Bölümü</small>
+                </div>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-white bg-opacity-10 rounded p-2 me-3"><i class="fa-solid fa-calendar-check fa-lg"></i></div>
+                <div>
+                    <h6 class="mb-0 fw-bold">Randevu Doluluğu</h6>
+                    <small class="text-white-50">%12 Kapasite</small>
+                </div>
+            </div>
+
+            <hr class="border-white opacity-25 mt-auto">
+            <button class="btn btn-light w-100 rounded-pill fw-bold text-dark mt-3">
+                <i class="fa-solid fa-file-pdf me-2"></i> Rapor Al
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    var basliklar = @Html.Raw(ViewBag.GrafikBasliklari);
+    var sayilar = @Html.Raw(ViewBag.GrafikSayilari);
+
+    var ctx = document.getElementById('poliklinikChart').getContext('2d');
+    var myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: basliklar, 
+            datasets: [{
+                label: 'Doktor Sayısı',
+                data: sayilar,
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.6)', 
+                    'rgba(255, 99, 132, 0.6)', 
+                    'rgba(255, 206, 86, 0.6)', 
+                    'rgba(75, 192, 192, 0.6)', 
+                    'rgba(153, 102, 255, 0.6)',
+                    'rgba(255, 159, 64, 0.6)'  
+                ],
+                borderColor: [
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+                borderWidth: 1,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false } 
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 } 
+                }
+            }
+        }
+    });
+</script>

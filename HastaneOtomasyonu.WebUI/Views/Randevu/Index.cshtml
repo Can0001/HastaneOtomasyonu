@@ -1,0 +1,76 @@
+﻿@model List<HastaneOtomasyonu.Entities.Concrete.Randevu>
+
+<div class="card card-custom p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold text-dark m-0"><i class="fa-solid fa-calendar-check text-danger"></i> Randevu Listesi</h3>
+            <p class="text-muted m-0 small">Planlanmış randevuların yönetimi</p>
+        </div>
+        <a href="/Randevu/Add" class="btn btn-danger btn-lg rounded-pill px-4 shadow-sm fs-6" style="background: linear-gradient(to right, #cb2d3e, #ef473a); border:none;">
+            <i class="fa-solid fa-plus"></i> Yeni Randevu
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="text-center py-5 bg-light rounded-4 mt-3 border border-dashed">
+            <div class="bg-white p-4 rounded-circle d-inline-block shadow-sm mb-3">
+                <i class="fa-regular fa-calendar-xmark fa-4x text-muted opacity-50"></i>
+            </div>
+            <h5 class="fw-bold text-dark">Henüz planlanmış bir randevu yok.</h5>
+            <p class="text-muted mb-4">Sistemde kayıtlı aktif randevu bulunmuyor.</p>
+            <a href="/Randevu/Add" class="btn btn-outline-danger rounded-pill px-4">
+                Hemen Oluştur
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive rounded-3 overflow-hidden shadow-sm p-2">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-header-custom text-white" style="background-color: #cb2d3e;">
+                    <tr>
+                        <th class="py-3 ps-4">ID</th>
+                        <th class="py-3">Tarih & Saat</th>
+                        <th class="py-3">Doktor</th>
+                        <th class="py-3">Hasta</th>
+                        <th class="py-3 text-center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-muted ps-4">#@item.RandevuId</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-danger bg-opacity-10 rounded-circle p-2 me-2 text-danger d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
+                                        <i class="fa-regular fa-clock"></i>
+                                    </div>
+                                    <span class="fw-bold text-dark">@item.Tarih.ToString("dd.MM.yyyy HH:mm")</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark px-3 py-2 rounded-pill border">
+                                    <i class="fa-solid fa-user-doctor me-1 text-primary"></i> @item.Doktor?.Ad @item.Doktor?.Soyad
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark px-3 py-2 rounded-pill border">
+                                    <i class="fa-solid fa-user me-1 text-success"></i> @item.Hasta?.Ad @item.Hasta?.Soyad
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a href="/Randevu/Delete/@item.RandevuId"
+                                   class="btn btn-outline-danger btn-sm mx-1 rounded-circle btn-sil-alert"
+                                   style="width:35px; height:35px;" title="İptal Et">
+                                    <i class="fa-solid fa-xmark pt-1"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
