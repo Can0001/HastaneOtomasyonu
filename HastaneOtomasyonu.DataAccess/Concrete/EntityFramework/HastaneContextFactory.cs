@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
-using HastaneOtomasyonu.DataAccess.Concrete.EntityFramework; // Kendi mahallesini de ekleyelim, garanti olsun.
+using HastaneOtomasyonu.DataAccess.Concrete.EntityFramework;
 
 namespace HastaneOtomasyonu.DataAccess.Concrete.EntityFramework
 {
